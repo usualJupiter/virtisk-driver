@@ -1,0 +1,4 @@
+模拟SCSIPORT，可以不需要inf安装成 legacy 驱动，
+安装办法，直接把 virtdisk.sys复制到系统drivers目录，
+然后创建自动启动的 NT驱动服务， 接着把机器重启几次就安装好了，
+此在 WINXP实验成功。

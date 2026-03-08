@@ -1,0 +1,5 @@
+!include ..\sources.inc
+
+
+TARGETLIBS=$(TARGETLIBS) $(DDK_LIB_PATH)\scsiport.lib
+

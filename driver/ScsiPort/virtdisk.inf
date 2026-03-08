@@ -1,0 +1,67 @@
+;
+;Fanxiushu 2013-08-04
+;
+
+[Version]
+Signature="$Windows NT$"
+Provider=%FXS%
+Class=SCSIAdapter
+ClassGUID={4D36E97B-E325-11CE-BFC1-08002BE10318}
+;CatalogFile=virtdisk.cat
+DriverVer=08/04/2013,1.0.0.0
+
+
+[Manufacturer]
+%FXS%=VirtDisk_Inst,NTX86,NTAMD64
+
+[VirtDisk_Inst.NTX86]
+%Desc%=VirtDisk,%HardwareId%
+
+[VirtDisk_Inst.NTAMD64]
+%Desc%=VirtDisk,%HardwareId%
+
+[VirtDisk]
+CopyFiles=@virtdisk.sys
+
+[VirtDisk.Services]
+AddService=virtdisk,0x00000002,VirtDisk_Service_Inst,EventLog_Install
+
+[VirtDisk_Service_Inst]
+DisplayName    = %SVC_DESC%
+ServiceType    = 1
+StartType      = 0
+ErrorControl   = 1
+ServiceBinary  = %12%\virtdisk.sys
+LoadOrderGroup = SCSI Miniport
+;AddReg         = INST_pnp
+
+[INST_pnp]
+;HKR, "Parameters\PnpInterface", "1", %REG_DWORD%, 0x00000001
+;HKR,,"BreakOnEntry", %REG_DWORD%,  0x00000000
+HKR,"Parameters","BusType",%REG_DWORD%,0x00000001
+
+[EventLog_Install]
+AddReg = EventLog_AddReg
+
+[EventLog_AddReg]
+HKR,,EventMessageFile,%REG_EXPAND_SZ%,"%%SystemRoot%%\System32\IoLogMsg.dll"
+HKR,,TypesSupported,%REG_DWORD%,7
+
+
+[DestinationDirs]
+DefaultDestDir = 12
+
+[SourceDisksNames]
+333 = %DiskId1%,"",333
+
+[SourceDisksFiles]
+virtdisk.sys  = 333
+
+[Strings]
+FXS = "FanXiushu"
+Desc="Fanxiushu Virtual SCSI Controller"
+SVC_DESC="Fanxiushu Virtual SCSI Miniport Service"
+DiskId1 = "VirtDisk Installation Disk #1"
+HardwareId="root\virtdisk"
+REG_EXPAND_SZ=0x00020000
+REG_DWORD=0x00010001

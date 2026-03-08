@@ -1,0 +1,8 @@
+
+C_DEFINES= $(C_DEFINES)  -DUSE_STORPORT=1 -D_USE_STORPORT=1
+
+!include ..\sources.inc
+
+TARGETLIBS=$(TARGETLIBS) $(DDK_LIB_PATH)\storport.lib
+
+

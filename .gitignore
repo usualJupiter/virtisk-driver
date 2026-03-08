@@ -1,0 +1,15 @@
+# Build outputs
+*.log
+*.obj
+*.pft.xml
+objchk_*/
+_objects.mac
+
+# WDK/Visual Studio
+.vs/
+*.user
+*.suo
+x64/
+Win32/
+Debug/
+Release/
